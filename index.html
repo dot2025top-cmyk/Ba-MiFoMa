@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ba MiFoMa — Connect, Learn, Share & Grow</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+body{background:#EEF5F0;color:#0A1F14}
+a{color:inherit;text-decoration:none}
+.topbar{background:#071A3A;color:white;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
+.topbar b{font-size:19px;letter-spacing:-.5px} .topbar b em{font-style:normal;color:#2ED573}
+.topbar span{font-size:10px;background:#0A7A42;padding:5px 10px;border-radius:20px;font-weight:700}
+.hero{background:linear-gradient(120deg,#0A7A42 0%,#071A3A 65%,#0B3D91 100%);color:white;padding:22px 14px 28px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
+.hero:after{content:"⚽ 📚 🎨 📣 💼";position:absolute;right:10px;bottom:6px;font-size:28px;opacity:.25}
+.hero h1{font-size:30px;line-height:.95;letter-spacing:-1px}
+.hero h1 i{color:#7CFFB2;font-style:normal}
+.hero p{font-size:12px;opacity:.85;margin-top:8px;max-width:340px;line-height:1.5}
+.heroBtns{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.btn{border:none;padding:12px 16px;border-radius:999px;font-weight:800;font-size:12px;cursor:pointer}
+.btnWhite{background:white;color:#071A3A} .btnGreen{background:#2ED573;color:#071A3A} .btnGhost{background:rgba(255,255,255,.18);color:white;border:1px solid rgba(255,255,255,.4)}
+.stats{display:flex;gap:8px;padding:12px;overflow:auto}
+.stat{flex:1;min-width:105px;background:white;border-radius:18px;padding:12px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.06)}
+.stat b{font-size:18px;color:#0A7A42;display:block} .stat span{font-size:10px;color:#666;font-weight:700}
+.stories{display:flex;gap:10px;padding:2px 12px 12px;overflow:auto}
+.story{min-width:78px;text-align:center;cursor:pointer}
+.story .circle{width:62px;height:62px;border-radius:50%;background:white;border:3px solid #2ED573;display:grid;place-items:center;font-size:26px;margin:auto;box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.story.active .circle{border-color:#0B3D91;background:#D6E4FF}
+.story p{font-size:9px;font-weight:800;margin-top:5px;line-height:1.1}
+.searchBox{margin:0 12px;background:white;border-radius:999px;padding:6px 6px 6px 14px;display:flex;gap:6px;box-shadow:0 4px 16px rgba(0,0,0,.07);align-items:center}
+.searchBox input{flex:1;border:none;outline:none;font-size:13px;font-weight:600}
+.searchBox button{background:#0A7A42;color:white;border:none;padding:10px 16px;border-radius:999px;font-weight:800}
+.pills{display:flex;gap:7px;padding:12px;overflow:auto}
+.pill{white-space:nowrap;padding:9px 14px;border-radius:999px;background:white;border:1px solid #D6E9DD;font-weight:800;font-size:11px;cursor:pointer}
+.pill.active{background:#071A3A;color:white;border-color:#071A3A}
+.section{padding:2px 12px 8px}
+.section h3{font-size:16px;display:flex;justify-content:space-between;align-items:center}
+.section h3 span{font-size:10px;color:#0A7A42;cursor:pointer}
+.feed{display:flex;flex-direction:column;gap:12px;padding:8px 12px 110px}
+.post{background:white;border-radius:22px;overflow:hidden;box-shadow:0 6px 22px rgba(0,0,0,.07)}
+.postTop{display:flex;gap:10px;padding:12px;align-items:center}
+.avatar{width:44px;height:44px;border-radius:50%;background:#EAF7EF;display:grid;place-items:center;font-size:22px}
+.postTop b{font-size:13px;display:block} .postTop small{font-size:10px;color:#888}
+.tag{margin-left:auto;font-size:9px;font-weight:800;padding:5px 9px;border-radius:999px;background:#EAF7EF;color:#0A7A42}
+.tag.blue{background:#EAF0FF;color:#0B3D91} .tag.gold{background:#FFF3CD;color:#7A5A00}
+.postImg{height:210px;overflow:hidden} .postImg img{width:100%;height:100%;object-fit:cover}
+.postBody{padding:12px}
+.postBody h4{font-size:15px;line-height:1.3}
+.postBody p{font-size:12px;color:#555;line-height:1.5;margin-top:6px}
+.meta{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.meta span{font-size:10px;background:#F2F2F2;padding:6px 9px;border-radius:999px;font-weight:700}
+.actions{display:flex;gap:8px;padding:0 12px 12px}
+.actions button{flex:1;padding:11px;border-radius:12px;border:none;font-weight:800;font-size:11px;cursor:pointer}
+.save{background:#EEF5F0;color:#0A7A42} .join{background:#0A7A42;color:white} .view{background:#071A3A;color:white}
+.detail{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;display:none;place-items:end center}
+.detail.show{display:grid} .sheet{background:white;width:100%;max-height:88vh;overflow:auto;border-radius:26px 26px 0 0;padding:16px;padding-bottom:30px}
+.sheet img{width:100%;height:240px;object-fit:cover;border-radius:18px}
+.bottomNav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:10px 6px 14px;border-top:1px solid #E5E5E5;z-index:99}
+.bottomNav button{border:none;background:none;font-size:10px;font-weight:800;color:#888;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bottomNav button.active{color:#0A7A42} .bottomNav i{font-size:20px;font-style:normal}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:300;display:none;place-items:center;padding:14px} .modal.show{display:grid} .mBox{background:white;width:100%;max-width:480px;border-radius:22px;padding:16px;max-height:90vh;overflow:auto}
+.input{width:100%;padding:12px;border-radius:12px;border:2px solid #E5E5E5;margin-top:8px;font-size:13px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+<b>Ba <em>MiFoMa</em>.com</b>
+<span>● SIERRA LEONE • LIVE</span>
+</div>
+
+<div class="hero">
+<p style="font-size:10px;letter-spacing:2px;font-weight:800;color:#7CFFB2">WWW.Ba MiFoMa.Com</p>
+<h1>Connect,<br>Learn, Share<br><i>& Grow.</i></h1>
+<p>One place for UFA Football, Education, Graphic Design, Marketing & Jobs — for Sella Limba Chiefdom and Beyond.</p>
+<div class="heroBtns">
+<button class="btn btnWhite" onclick="goCat('UFA Football')">⚽ Join Football</button>
+<button class="btn btnGreen" onclick="goCat('Job Opportunities')">💼 Find Job</button>
+<button class="btn btnGhost" onclick="openJoin()">+ Post / Join</button>
+</div>
+</div>
+
+<div class="stats">
+<div class="stat"><b>5</b><span>Categories</span></div>
+<div class="stat"><b>30+</b><span>Opportunities</span></div>
+<div class="stat"><b>8</b><span>Towns</span></div>
+<div class="stat"><b>100%</b><span>Free To Join</span></div>
+</div>
+
+<div class="stories" id="stories"></div>
+
+<div class="searchBox">
+<input id="search" placeholder="Search football, course, design, job..." oninput="renderFeed()">
+<button onclick="renderFeed()">Search</button>
+</div>
+
+<div class="pills" id="pills"></div>
+
+<div class="section"><h3>🔥 Trending in Ba MiFoMa <span onclick="goCat('All')">View All →</span></h3></div>
+<div class="feed" id="feed"></div>
+
+<div class="bottomNav">
+<button class="active" onclick="goCat('All')"> <i>🏠</i> Home</button>
+<button onclick="goCat('UFA Football')"> <i>⚽</i> Football</button>
+<button onclick="goCat('Educational')"> <i>📚</i> Learn</button>
+<button onclick="goCat('Job Opportunities')"> <i>💼</i> Jobs</button>
+<button onclick="openJoin()"> <i>➕</i> Join</button>
+</div>
+
+<div class="detail" id="detail"><div class="sheet" id="sheet"></div></div>
+
+<div class="modal" id="joinModal"><div class="mBox">
+<div style="display:flex;justify-content:space-between;align-items:center"><h3>Join Ba MiFoMa</h3><button class="btn" style="background:#eee" onclick="closeJoin()">X</button></div>
+<p style="font-size:12px;color:#666;margin-top:6px">Connect, Learn, Share and Grow — Tell us what you need.</p>
+<input id="ownerNumber" class="input" value="232000000000" placeholder="Owner WhatsApp e.g 232...">
+<input id="jName" class="input" placeholder="Your Full Name">
+<input id="jPhone" class="input" placeholder="Your WhatsApp Number">
+<select id="jNeed" class="input"><option>Join UFA Football</option><option>Join Learning Program</option><option>Order Graphic Design</option><option>Need Marketing Help</option><option>Apply For Job</option><option>General Enquiry</option></select>
+<textarea id="jMsg" class="input" placeholder="Message — e.g I want trial in Kamabai, I am 17..."></textarea>
+<button class="btn" style="background:#0A7A42;color:white;width:100%;margin-top:10px;padding:14px" onclick="sendJoin()">Send Via WhatsApp →</button>
+<div id="joinResult" style="margin-top:8px;font-size:12px"></div>
+</div></div>
+
+<script>
+const DATA=[
+{id:1,cat:'UFA Football',emoji:'⚽',title:'UFA League Match — Kamabai United vs Sella Stars',loc:'Sella Limba • Kamabai Field',price:'FREE ENTRY',type:'Match',img:'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=800',desc:'UFA Football Association match in Sella Limba Chiefdom. Come support your team. Kick-off 4pm. Free entry for students. Music, community, football.'},
+{id:2,cat:'UFA Football',emoji:'🥅',title:'UFA Open Trial — U17 & U20 — Join A Team Now',loc:'Kamabai • Kamabai Field',price:'FREE TRIAL',type:'Trial',img:'https://images.unsplash.com/photo-1560272564-c83b66b1ad12?w=800',desc:'Open trial for young players in Sella Limba and beyond. Bring boots and water. Coaches will select for UFA League. Your chance to shine.'},
+{id:3,cat:'UFA Football',emoji:'🏆',title:'UFA Cup Final — Sella Limba Chiefdom Cup',loc:'Sella Limba • Chiefdom Stadium',price:'FREE',type:'Final',img:'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=800',desc:'Big final day. Teams from across Sella Limba. Trophy, medals, community celebration.'},
+{id:4,cat:'UFA Football',emoji:'👩‍🦰',title:'Ba MiFoMa Girls Team — Women Football Friendly',loc:'Kamabai',price:'FREE',type:'Women Football',img:'https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=800',desc:'Girls football friendly. Empowering girls through football in Sella Limba. Come join, learn and grow.'},
+{id:5,cat:'Educational',emoji:'💻',title:'Computer Basics Course — For Students in Kamabai',loc:'Kamabai • 4 Weeks',price:'Le 100,000',type:'Course',img:'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800',desc:'Learn computer, typing, internet, Word & Excel. Certificate after. Empowering students through learning programs & workshops.'},
+{id:6,cat:'Educational',emoji:'📖',title:'WAEC / BECE Prep — Maths & English Weekend',loc:'Makeni • Weekend',price:'Le 50,000',type:'Workshop',img:'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800',desc:'Weekend workshop to help students pass WAEC & BECE. Past questions, tricks, practice. Small class, big result.'},
+{id:7,cat:'Educational',emoji:'🎤',title:'English Speaking & Public Speaking Class',loc:'Freetown • Online + Physical',price:'Le 120,000',type:'Course',img:'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800',desc:'Speak English with confidence. Learn, share and grow. For students and job seekers who want to win interviews.'},
+{id:8,cat:'Educational',emoji:'🎓',title:'FREE Study Skills & Career Guidance Workshop',loc:'Sella Limba • Free',price:'FREE',type:'Free Workshop',img:'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800',desc:'Free workshop: How to study, choose career, apply for scholarship and grow. Bring your friends.'},
+{id:9,cat:'Educational',emoji:'✂️',title:'Tailoring & Skills Training For Youth',loc:'Makeni • 2 Months',price:'Le 200,000',type:'Skills',img:'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800',desc:'Learn tailoring, soap making, hairdressing. Empower yourself with skills that bring money.'},
+{id:10,cat:'Graphic Designs',emoji:'🎨',title:'Logo Design — For Your Business / Team / Church',loc:'Freetown • 3 Designs',price:'Le 250,000',type:'Logo',img:'https://images.unsplash.com/photo-1626785774573-4b799315345d?w=800',desc:'Professional logo. Branding, visuals, creative design solutions. Get 3 options, choose best. Fast delivery.'},
+{id:11,cat:'Graphic Designs',emoji:'🪧',title:'Flyer / Poster Design — Football, Church, Business',loc:'Kamabai • 24hrs',price:'Le 80,000',type:'Flyer',img:'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800',desc:'Eye-catching flyer for your match, event, business or church program. WhatsApp ready in 24hrs.'},
+{id:12,cat:'Graphic Designs',emoji:'💎',title:'Full Branding Pack — Logo + Flyer + Business Card',loc:'Makeni • Full Pack',price:'Le 500,000',type:'Branding',img:'https://images.unsplash.com/photo-1634942537034-2531766767d1?w=800',desc:'Complete branding for your business. Logo, colours, flyer, card, social media kit. Look big.'},
+{id:13,cat:'Graphic Designs',emoji:'👕',title:'Football Club Logo & Jersey Design — UFA Teams',loc:'Bo • Team Kit',price:'Le 180,000',type:'Team Design',img:'https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=800',desc:'Design for UFA teams: Logo, jersey, banner. Make your team look professional and attract fans.'},
+{id:14,cat:'Graphic Designs',emoji:'📱',title:'Social Media Design Pack — 10 Posts',loc:'Freetown • Monthly',price:'Le 300,000',type:'Social Pack',img:'https://images.unsplash.com/photo-1611162617213-7d7a1f4b1f0a?w=800',desc:'10 beautiful posts for WhatsApp, Facebook, TikTok. Grow your page and get customers.'},
+{id:15,cat:'Marketing',emoji:'📈',title:'Social Media Marketing — Grow Your Business',loc:'Freetown • Monthly',price:'Le 350,000',type:'Marketing',img:'https://images.unsplash.com/photo-1533750349088-cd871a92f312?w=800',desc:'Digital marketing, strategy, outreach campaigns. We help you get customers on Facebook, WhatsApp, TikTok.'},
+{id:16,cat:'Marketing',emoji:'📣',title:'WhatsApp & Facebook Campaign — Shops & Schools',loc:'Makeni • Campaign',price:'Le 150,000',type:'Campaign',img:'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800',desc:'We run campaign for your shop, school, church or football team. Reach more people in Sierra Leone.'},
+{id:17,cat:'Marketing',emoji:'🏘️',title:'Community Outreach — Promote Your Event in Sella Limba',loc:'Sella Limba • Local',price:'Le 100,000',type:'Outreach',img:'https://images.unsplash.com/photo-1557804506-669a67965ba0?w=800',desc:'Announce your event, match, program to the whole chiefdom. Flyers + WhatsApp + community push.'},
+{id:18,cat:'Marketing',emoji:'🎥',title:'Content Creation — Videos & Photos For Your Brand',loc:'Kenema • Content',price:'Le 200,000',type:'Content',img:'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=800',desc:'We create videos, photos and captions that sell your business. No stress, we do everything.'},
+{id:19,cat:'Marketing',emoji:'🧠',title:'Business Strategy Session — Grow & Sell More',loc:'Port Loko • 1-on-1',price:'Le 80,000',type:'Strategy',img:'https://images.unsplash.com/photo-1553729459-efe14ef6055d?w=800',desc:'1-on-1 session: How to price, sell, get customers and grow your business in Sierra Leone.'},
+{id:20,cat:'Job Opportunities',emoji:'🛍️',title:'Sales Assistant — Freetown Shop — Full-time',loc:'Freetown • Full-time',price:'APPLY NOW',type:'Full-time',img:'https://images.unsplash.com/photo-1521791136064-7986c2920216?w=800',desc:'Shop in Freetown needs sales assistant. Must speak English & Krio. Apply via WhatsApp now.'},
+{id:21,cat:'Job Opportunities',emoji:'🎨',title:'Graphic Designer — Part-time — Makeni',loc:'Makeni • Part-time',price:'APPLY NOW',type:'Part-time',img:'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800',desc:'Need designer who can do flyers and logos. Work from home, part-time. For youth in Makeni.'},
+{id:22,cat:'Job Opportunities',emoji:'⚽',title:'Volunteer Coach — UFA Football — Sella Limba',loc:'Sella Limba • Volunteer',price:'VOLUNTEER',type:'Volunteer',img:'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=800',desc:'Volunteer to coach young players. Learn, share and grow with UFA. Good for your CV.'},
+{id:23,cat:'Job Opportunities',emoji:'👩‍🏫',title:'Teacher — Primary School — Bo',loc:'Bo • Full-time',price:'APPLY NOW',type:'Full-time',img:'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800',desc:'Primary school in Bo needs teacher. Must love children and learning.'},
+{id:24,cat:'Job Opportunities',emoji:'📱',title:'Social Media Manager — Kamabai — Part-time',loc:'Kamabai • Part-time',price:'APPLY NOW',type:'Part-time',img:'https://images.unsplash.com/photo-1611926653458-09294b3142bf?w=800',desc:'Manage WhatsApp & Facebook for local businesses in Kamabai. Part-time, remote.'},
+{id:25,cat:'Job Opportunities',emoji:'🚗',title:'Driver — Kenema — With License',loc:'Kenema • Full-time',price:'APPLY NOW',type:'Full-time',img:'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=800',desc:'Company in Kenema needs driver. Must have license and know Sierra Leone roads.'},
+{id:26,cat:'Job Opportunities',emoji:'📚',title:'Community Tutor — Help Students — Freetown',loc:'Freetown • Volunteer',price:'VOLUNTEER',type:'Volunteer',img:'https://images.unsplash.com/photo-1544717305-2782549b5136?w=800',desc:'Volunteer to tutor students. Share your knowledge, grow your CV and help community.'},
+{id:27,cat:'UFA Football',emoji:'🥅',title:'Goalkeeper Trial — UFA — Makeni Centre',loc:'Makeni',price:'FREE TRIAL',type:'Trial',img:'https://images.unsplash.com/photo-1553778263-73a83bab9b0c?w=800',desc:'Special trial for goalkeepers and defenders. UFA scouts present. Come early.'},
+{id:28,cat:'Educational',emoji:'💡',title:'Digital Skills Workshop — Bo Youth — FREE',loc:'Bo • Free',price:'FREE',type:'Free Workshop',img:'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800',desc:'Free digital skills: Phone, internet, WhatsApp Business, Canva. For youth in Bo.'},
+{id:29,cat:'Graphic Designs',emoji:'💳',title:'Business Card & Banner Design — Kono',loc:'Kono • Fast',price:'Le 120,000',type:'Design',img:'https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?w=800',desc:'Business card, banner, sticker design for your business in Kono. Fast delivery.'},
+{id:30,cat:'Marketing',emoji:'🎯',title:'Launch Your Business — Full Marketing Setup',loc:'Freetown • Setup',price:'Le 400,000',type:'Setup',img:'https://images.unsplash.com/photo-1557838923-2985c318be48?w=800',desc:'We set up your WhatsApp Business, Facebook Page, Flyer and first campaign. Start selling in 3 days.'}
+];
+let curCat='All', saved=new Set();
+const cats=[{n:'All',e:'🌍'},{n:'UFA Football',e:'⚽'},{n:'Educational',e:'📚'},{n:'Graphic Designs',e:'🎨'},{n:'Marketing',e:'📣'},{n:'Job Opportunities',e:'💼'}];
+function renderStories(){document.getElementById('stories').innerHTML=cats.map(c=>`<div class="story ${curCat===c.n?'active':''}" onclick="goCat('${c.n}')"><div class="circle">${c.e}</div><p>${c.n==='Job Opportunities'?'Jobs':c.n==='Graphic Designs'?'Designs':c.n}</p></div>`).join('')}
+function renderPills(){document.getElementById('pills').innerHTML=cats.map(c=>`<div class="pill ${curCat===c.n?'active':''}" onclick="goCat('${c.n}')">${c.e} ${c.n==='All'?'All':c.n}</div>`).join('')}
+function goCat(c){curCat=c;renderStories();renderPills();renderFeed();document.querySelectorAll('.bottomNav button').forEach((b,i)=>b.classList.toggle('active',i===0&&c==='All'));window.scrollTo({top:0,behavior:'smooth'})}
+function renderFeed(){
+let term=document.getElementById('search').value.toLowerCase();
+let list=DATA.filter(d=>(curCat==='All'||d.cat===curCat)&&( !term||(d.title+d.cat+d.loc).toLowerCase().includes(term)));
+document.getElementById('feed').innerHTML=list.map(d=>`
+<div class="post">
+<div class="postTop"><div class="avatar">${d.emoji}</div><div><b>Ba MiFoMa • ${d.cat}</b><small>📍 ${d.loc} • ${d.type}</small></div><span class="tag ${d.cat==='Marketing'?'blue':d.cat==='Job Opportunities'?'gold':''}">${d.price}</span></div>
+<div class="postImg" onclick="openDetail(${d.id})"><img src="${d.img}" onerror="this.src='https://via.placeholder.com/800x400?text=BaMiFoMa'"></div>
+<div class="postBody"><h4>${d.title}</h4><p>${d.desc.slice(0,110)}...</p><div class="meta"><span>✅ Verified</span><span>🇸🇱 Sierra Leone</span><span>💬 WhatsApp Ready</span></div></div>
+<div class="actions"><button class="save" onclick="toggleSave(${d.id},this)">${saved.has(d.id)?'❤️ Saved':'🤍 Save'}</button><button class="view" onclick="openDetail(${d.id})">View</button><button class="join" onclick="openJoin('${d.title}')">Join / Apply →</button></div>
+</div>`).join('')||'<div style="background:white;padding:20px;border-radius:18px;text-align:center">No result. Try another search or Join us on WhatsApp.</div>';
+}
+function toggleSave(id,btn){saved.has(id)?saved.delete(id):saved.add(id);btn.innerHTML=saved.has(id)?'❤️ Saved':'🤍 Save';}
+function openDetail(id){let d=DATA.find(x=>x.id===id);document.getElementById('sheet').innerHTML=`<div style="display:flex;justify-content:space-between"><h3>${d.emoji} ${d.cat}</h3><button class="btn" style="background:#eee" onclick="closeDetail()">X</button></div><img src="${d.img}" style="margin-top:12px"><h2 style="margin-top:12px;font-size:20px;line-height:1.2">${d.title}</h2><p style="font-size:12px;color:#666;margin-top:6px">📍 ${d.loc} • ${d.type} • <b style="color:#0A7A42">${d.price}</b></p><p style="font-size:13px;line-height:1.6;margin-top:10px">${d.desc}</p><div style="display:flex;gap:8px;margin-top:14px"><button class="btn" style="flex:1;background:#0A7A42;color:white;padding:14px" onclick="openJoin('${d.title}')">Join / Apply Via WhatsApp →</button></div><div style="background:#EEF5F0;padding:12px;border-radius:14px;margin-top:12px;font-size:12px;line-height:1.5"><b>Ba MiFoMa — Connect, Learn, Share & Grow</b><br>For Sella Limba Chiefdom & Beyond • For Around Sierra Leone<br>✅ Verified • ✅ Fast Response • ✅ Community First</div>`;document.getElementById('detail').classList.add('show');}
+function closeDetail(){document.getElementById('detail').classList.remove('show')}
+function openJoin(prefill){document.getElementById('joinModal').classList.add('show');if(prefill)document.getElementById('jMsg').value='I am interested in: '+prefill;}
+function closeJoin(){document.getElementById('joinModal').classList.remove('show')}
+function sendJoin(){let owner=document.getElementById('ownerNumber').value.trim()||'232000000000';let name=document.getElementById('jName').value.trim();if(!name)return alert('Enter your name');let phone=document.getElementById('jPhone').value.trim();let need=document.getElementById('jNeed').value;let msg=document.getElementById('jMsg').value.trim();let text=`*Ba MiFoMa - NEW JOIN*%0A_Connect, Learn, Share and Grow_%0A%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*Need:* ${need}%0A*Message:* ${msg}`;window.open(`https://wa.me/${owner}?text=${text}`,'_blank');document.getElementById('joinResult').innerHTML='✅ WhatsApp opened — Message sent!';}
+renderStories();renderPills();renderFeed();
+</script>
+</body>
+</html>
